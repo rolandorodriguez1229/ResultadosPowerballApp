@@ -2,7 +2,7 @@
 "use client";
 
 import Link from 'next/link';
-import { Ticket, LogOut, User } from 'lucide-react';
+import { Ticket, LogOut, User, Shield } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { auth } from '@/lib/firebase';
 import { signOut } from 'firebase/auth';
@@ -20,7 +20,7 @@ import { useRouter } from 'next/navigation';
 
 
 export function Header() {
-    const { user } = useAuth();
+    const { user, userProfile } = useAuth();
     const router = useRouter();
 
     const handleSignOut = async () => {
@@ -41,6 +41,11 @@ export function Header() {
                     <Link href="/como-jugar" className="text-foreground/60 transition-colors hover:text-foreground/80">
                         ¿Cómo Jugar?
                     </Link>
+                    {userProfile?.role === 'admin' && (
+                         <Link href="/admin" className="text-foreground/60 transition-colors hover:text-foreground/80 flex items-center">
+                           <Shield className="mr-1 h-4 w-4" /> Admin
+                        </Link>
+                    )}
                 </nav>
                 <div className="flex items-center gap-4">
                     {user ? (
@@ -84,4 +89,3 @@ export function Header() {
         </header>
     );
 }
-

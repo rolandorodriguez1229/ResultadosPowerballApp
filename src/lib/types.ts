@@ -30,3 +30,13 @@ export type FavoriteNumberSet = {
   numbers: number[];
   specialBall: number;
 };
+
+export type UserRole = 'admin' | 'user';
+
+export interface UserProfile {
+  uid: string;
+  email: string;
+  role: UserRole;
+  displayName?: string;
+  photoURL?: string;
+}

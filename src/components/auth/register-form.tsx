@@ -10,13 +10,18 @@ import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
+import { doc, setDoc } from 'firebase/firestore';
+import type { UserProfile } from '@/lib/types';
 
 const formSchema = z.object({
   email: z.string().email({ message: "Por favor, ingresa un email válido." }),
   password: z.string().min(6, { message: "La contraseña debe tener al menos 6 caracteres." }),
 });
+
+// Hardcoded admin email
+const ADMIN_EMAIL = "admin@lottovision.com";
 
 export function RegisterForm() {
   const [isLoading, setIsLoading] = useState(false);
@@ -34,7 +39,17 @@ export function RegisterForm() {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
     try {
-      await createUserWithEmailAndPassword(auth, values.email, values.password);
+      const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
+      const user = userCredential.user;
+
+      const userProfile: UserProfile = {
+        uid: user.uid,
+        email: user.email!,
+        role: values.email === ADMIN_EMAIL ? 'admin' : 'user',
+      };
+
+      await setDoc(doc(db, "users", user.uid), userProfile);
+
       toast({
         title: "¡Cuenta creada!",
         description: "Tu cuenta ha sido creada exitosamente.",
