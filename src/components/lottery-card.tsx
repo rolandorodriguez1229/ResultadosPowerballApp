@@ -26,8 +26,6 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
     winningNumbers, 
     multiplierName, 
     multiplierValue,
-    nextDrawingDate,
-    nextJackpotAnnuity,
     lotteryType,
   } = lotteryData;
 
@@ -46,11 +44,6 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
                 <h2 className="text-2xl font-bold text-primary">Jackpot Estimado</h2>
                 <p className="text-5xl font-extrabold text-accent-foreground tracking-tight">${(jackpotAnnuity / 1000000).toLocaleString()}M</p>
                 <p className="text-muted-foreground font-medium">Valor en Efectivo: ${(jackpotCash / 1000000).toLocaleString()}M</p>
-            </div>
-            <div className="text-right">
-                <h3 className="text-xl font-bold text-primary">Próximo Sorteo</h3>
-                <Countdown date={nextDrawingDate} />
-                <p className="text-2xl font-bold text-accent-foreground">${(nextJackpotAnnuity / 1000000).toLocaleString()}M</p>
             </div>
         </div>
       </CardHeader>

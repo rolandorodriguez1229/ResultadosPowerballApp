@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useForm, useFieldArray } from 'react-hook-form';
+import { useForm, useFieldArray, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
@@ -25,8 +25,6 @@ const formSchema = z.object({
   }),
   multiplierName: z.enum(['Power Play', 'Megaplier']).optional(),
   multiplierValue: z.coerce.number().optional(),
-  nextDrawingDate: z.string().refine((val) => !isNaN(Date.parse(val)), { message: "Fecha inválida" }),
-  nextJackpotAnnuity: z.coerce.number().positive(),
   payouts: z.array(z.object({
       match: z.string(),
       prize: z.string(),
@@ -44,13 +42,16 @@ export function AddResultForm() {
             jackpotAnnuity: 0,
             jackpotCash: 0,
             winningNumbers: {
-                numbers: [undefined, undefined, undefined, undefined, undefined],
+                numbers: ['', '', '', '', ''],
                 specialBall: undefined,
             },
-            nextDrawingDate: '',
-            nextJackpotAnnuity: 0,
             payouts: [],
         },
+    });
+
+    const lotteryType = useWatch({
+      control: form.control,
+      name: 'lotteryType',
     });
 
     const { fields, append, remove } = useFieldArray({
@@ -63,6 +64,7 @@ export function AddResultForm() {
             const docData = {
                 ...values,
                 id: '', // Firestore will generate an ID
+                multiplierName: values.lotteryType === 'Powerball' ? 'Power Play' : 'Megaplier',
             }
             const collectionName = values.lotteryType === 'Powerball' ? 'powerballResults' : 'megaMillionsResults';
             await addDoc(collection(db, collectionName), docData);
@@ -120,8 +122,36 @@ export function AddResultForm() {
                     </div>
                 </div>
 
-                <FormField control={form.control} name="nextDrawingDate" render={({ field }) => (<FormItem><FormLabel>Próximo Sorteo</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                <FormField control={form.control} name="nextJackpotAnnuity" render={({ field }) => (<FormItem><FormLabel>Próximo Jackpot (Anualidad)</FormLabel><FormControl><Input type="number" {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
+                {lotteryType === 'Powerball' && (
+                    <FormField
+                        control={form.control}
+                        name="multiplierValue"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Power Play</FormLabel>
+                                <FormControl>
+                                    <Input type="number" placeholder="e.g., 2" {...field} value={field.value || ''} />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                )}
+                 {lotteryType === 'Mega Millions' && (
+                    <FormField
+                        control={form.control}
+                        name="multiplierValue"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Megaplier</FormLabel>
+                                <FormControl>
+                                    <Input type="number" placeholder="e.g., 2" {...field} value={field.value || ''} />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                )}
                 
                 <Button type="submit">Guardar Resultado</Button>
             </form>

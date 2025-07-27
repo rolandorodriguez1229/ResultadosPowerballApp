@@ -13,8 +13,6 @@ export const powerballResults: LotteryResult[] = [
     },
     multiplierName: 'Power Play',
     multiplierValue: 2,
-    nextDrawingDate: '2024-08-05T22:59:00-04:00',
-    nextJackpotAnnuity: 135000000,
     payouts: [
         { match: '5 + PB', prize: 'Grand Prize' },
         { match: '5', prize: '$1,000,000' },
@@ -39,8 +37,6 @@ export const powerballResults: LotteryResult[] = [
     },
     multiplierName: 'Power Play',
     multiplierValue: 3,
-    nextDrawingDate: '2024-08-03T22:59:00-04:00',
-    nextJackpotAnnuity: 120000000,
     payouts: [
         { match: '5 + PB', prize: 'Grand Prize' },
         { match: '5', prize: '$1,000,000' },
@@ -62,8 +58,6 @@ export const megaMillionsResults: LotteryResult[] = [
     },
     multiplierName: 'Megaplier',
     multiplierValue: 4,
-    nextDrawingDate: '2024-08-06T23:00:00-04:00',
-    nextJackpotAnnuity: 362000000,
     payouts: [
         { match: '5 + MB', prize: 'Grand Prize' },
         { match: '5', prize: '$1,000,000' },
@@ -88,8 +82,6 @@ export const megaMillionsResults: LotteryResult[] = [
     },
     multiplierName: 'Megaplier',
     multiplierValue: 2,
-    nextDrawingDate: '2024-08-02T23:00:00-04:00',
-    nextJackpotAnnuity: 340000000,
     payouts: [
         { match: '5 + MB', prize: 'Grand Prize' },
         { match: '5', prize: '$1,000,000' },

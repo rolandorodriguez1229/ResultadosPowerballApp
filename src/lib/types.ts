@@ -19,8 +19,6 @@ export type LotteryResult = {
   winningNumbers: WinningNumbers;
   multiplierName?: 'Power Play' | 'Megaplier';
   multiplierValue?: number;
-  nextDrawingDate: string;
-  nextJackpotAnnuity: number;
   payouts: Payout[];
 };
 
