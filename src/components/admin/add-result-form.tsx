@@ -157,7 +157,7 @@ export function AddResultForm() {
                                      <FormControl>
                                         <SelectTrigger>
                                             <SelectValue placeholder="Selecciona un multiplicador" />
-                                        </Trigger>
+                                        </SelectTrigger>
                                     </FormControl>
                                     <SelectContent>
                                         <SelectItem value="2">2x</SelectItem>
@@ -168,7 +168,7 @@ export function AddResultForm() {
                                     </SelectContent>
                                 </Select>
                                 <FormMessage />
-                            </Item>
+                            </FormItem>
                         )}
                     />
                 )}
