@@ -67,16 +67,18 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
              <NumberBall number={`${multiplierValue}x`} type="multiplier" label={multiplierName} />
           )}
         </div>
-        <Separator className="my-6" />
-        <PrizeTable lotteryType={lotteryType} />
-      </CardContent>
-       <CardFooter className="flex flex-col sm:flex-row flex-wrap justify-center gap-2 p-4 bg-muted/30 rounded-b-lg">
+        
+        <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-2 p-4 my-4 bg-muted/30 rounded-lg">
           <AiNumberGenerator lotteryType={lotteryType} />
           <TicketChecker latestResult={lotteryData} />
           <FavoriteNumbers lotteryType={lotteryType}/>
           <HistoricalResultsDialog results={historicalData} />
           <SocialShare result={lotteryData} />
-      </CardFooter>
+        </div>
+
+        <Separator className="my-6" />
+        <PrizeTable lotteryType={lotteryType} />
+      </CardContent>
     </Card>
   );
 }
