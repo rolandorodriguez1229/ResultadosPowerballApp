@@ -121,8 +121,7 @@ export function AddResultForm() {
                         <FormField control={form.control} name="winningNumbers.specialBall" render={({ field }) => (<FormItem><FormControl><Input type="number" placeholder="PB" {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
                     </div>
                 </div>
-
-                {lotteryType === 'Powerball' && (
+                 {lotteryType === 'Powerball' && (
                     <FormField
                         control={form.control}
                         name="multiplierValue"
@@ -169,7 +168,7 @@ export function AddResultForm() {
                                     </SelectContent>
                                 </Select>
                                 <FormMessage />
-                            </FormItem>
+                            </Item>
                         )}
                     />
                 )}
