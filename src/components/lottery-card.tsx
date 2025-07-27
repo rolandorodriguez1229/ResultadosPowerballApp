@@ -77,7 +77,7 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
         </div>
 
         <Separator className="my-6" />
-        <PrizeTable lotteryType={lotteryType} />
+        <PrizeTable lotteryType={lotteryType} multiplier={multiplierValue} />
       </CardContent>
     </Card>
   );

@@ -8,6 +8,7 @@ export type WinningNumbers = {
 export type Payout = {
   match: string;
   prize: string;
+  prizeValue: number;
 };
 
 export type LotteryResult = {
