@@ -20,9 +20,6 @@ const formSchema = z.object({
   password: z.string().min(6, { message: "La contraseña debe tener al menos 6 caracteres." }),
 });
 
-// Hardcoded admin email
-const ADMIN_EMAIL = "admin@lottovision.com";
-
 export function RegisterForm() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -45,7 +42,7 @@ export function RegisterForm() {
       const userProfile: UserProfile = {
         uid: user.uid,
         email: user.email!,
-        role: values.email === ADMIN_EMAIL ? 'admin' : 'user',
+        role: 'user', // All new users are 'user' by default. Admin role must be assigned manually in Firestore.
       };
 
       await setDoc(doc(db, "users", user.uid), userProfile);
