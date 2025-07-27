@@ -1,7 +1,26 @@
+
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useAuth } from '@/hooks/use-auth';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { useEffect } from 'react';
 
 export default function HowToPlayPage() {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/iniciar-sesion');
+    }
+  }, [user, loading, router]);
+  
+  if (loading || !user) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <div className="container mx-auto max-w-4xl py-12 px-4">
       <h1 className="text-4xl font-extrabold tracking-tight text-center mb-4 text-primary">
@@ -73,3 +92,4 @@ export default function HowToPlayPage() {
     </div>
   );
 }
+
