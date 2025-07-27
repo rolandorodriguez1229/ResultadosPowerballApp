@@ -29,7 +29,6 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
     multiplierName, 
     multiplierValue,
     lotteryType,
-    payouts,
   } = lotteryData;
 
   const formattedDate = new Date(date + 'T00:00:00').toLocaleDateString('es-ES', {
@@ -68,12 +67,8 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
              <NumberBall number={`${multiplierValue}x`} type="multiplier" label={multiplierName} />
           )}
         </div>
-        {payouts && payouts.length > 0 && (
-          <>
-            <Separator className="my-6" />
-            <PrizeTable payouts={payouts} lotteryType={lotteryType} />
-          </>
-        )}
+        <Separator className="my-6" />
+        <PrizeTable lotteryType={lotteryType} />
       </CardContent>
        <CardFooter className="flex flex-col sm:flex-row flex-wrap justify-center gap-2 p-4 bg-muted/30 rounded-b-lg">
           <AiNumberGenerator lotteryType={lotteryType} />

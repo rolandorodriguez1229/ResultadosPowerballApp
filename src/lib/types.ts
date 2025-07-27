@@ -19,7 +19,7 @@ export type LotteryResult = {
   winningNumbers: WinningNumbers;
   multiplierName?: 'Power Play' | 'Megaplier';
   multiplierValue?: number;
-  payouts: Payout[];
+  payouts?: Payout[];
 };
 
 export type FavoriteNumberSet = {
