@@ -140,7 +140,6 @@ export function AddResultForm() {
                                         <SelectItem value="3">3x</SelectItem>
                                         <SelectItem value="4">4x</SelectItem>
                                         <SelectItem value="5">5x</SelectItem>
-                                        <SelectItem value="10">10x (Solo si el Jackpot es menor a $150M)</SelectItem>
                                     </SelectContent>
                                 </Select>
                                 <FormMessage />
@@ -166,6 +165,7 @@ export function AddResultForm() {
                                         <SelectItem value="3">3x</SelectItem>
                                         <SelectItem value="4">4x</SelectItem>
                                         <SelectItem value="5">5x</SelectItem>
+                                        <SelectItem value="10">10x</SelectItem>
                                     </SelectContent>
                                 </Select>
                                 <FormMessage />
