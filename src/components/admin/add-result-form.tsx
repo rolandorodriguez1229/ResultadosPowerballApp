@@ -43,7 +43,7 @@ export function AddResultForm() {
             jackpotCash: 0,
             winningNumbers: {
                 numbers: ['', '', '', '', ''],
-                specialBall: undefined,
+                specialBall: '',
             },
             payouts: [],
         },
@@ -129,7 +129,7 @@ export function AddResultForm() {
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Power Play</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value?.toString()}>
+                                <Select onValueChange={(value) => field.onChange(Number(value))} defaultValue={field.value?.toString()}>
                                      <FormControl>
                                         <SelectTrigger>
                                             <SelectValue placeholder="Selecciona un multiplicador" />
@@ -154,11 +154,11 @@ export function AddResultForm() {
                         render={({ field }) => (
                            <FormItem>
                                 <FormLabel>Megaplier</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value?.toString()}>
+                                <Select onValueChange={(value) => field.onChange(Number(value))} defaultValue={field.value?.toString()}>
                                      <FormControl>
                                         <SelectTrigger>
                                             <SelectValue placeholder="Selecciona un multiplicador" />
-                                        </SelectTrigger>
+                                        </Trigger>
                                     </FormControl>
                                     <SelectContent>
                                         <SelectItem value="2">2x</SelectItem>
