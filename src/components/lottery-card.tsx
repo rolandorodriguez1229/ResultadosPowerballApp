@@ -40,7 +40,7 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
   
   const formatJackpot = (amount: number) => {
     if (!amount) return '0';
-    return `${amount.toLocaleString()}M`;
+    return `${amount}M`;
   }
 
   return (
@@ -64,7 +64,9 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
           ))}
           <NumberBall number={winningNumbers.specialBall} type={lotteryType} />
           {multiplierValue && multiplierName && (
-             <NumberBall number={`${multiplierValue}x`} type="multiplier" label={multiplierName} />
+             <div className="ml-2">
+                <NumberBall number={`${multiplierValue}x`} type="multiplier" label={multiplierName} />
+             </div>
           )}
         </div>
         

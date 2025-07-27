@@ -53,7 +53,8 @@ export function PrizeTable({ lotteryType, multiplier }: PrizeTableProps) {
   }
 
   const getMultiplierPrize = (payout: Payout) => {
-      if (!multiplier || payout.prize === 'Jackpot') return '-';
+      if (payout.prize === 'Jackpot') return 'Jackpot';
+      if (!multiplier) return '-';
       
       // Powerball specific rule: 5 matching numbers prize is always $2,000,000 with Power Play
       if (lotteryType === 'Powerball' && payout.match === '5') {
