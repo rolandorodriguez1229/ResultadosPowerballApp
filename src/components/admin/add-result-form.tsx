@@ -62,11 +62,10 @@ export function AddResultForm() {
 
     async function onSubmit(values: z.infer<typeof formSchema>) {
         try {
-            const docData = {
+            const docData: Omit<LotteryResult, 'id'> = {
                 ...values,
-                id: '', // Firestore will generate an ID
                 multiplierName: values.lotteryType === 'Powerball' ? 'Power Play' : 'Megaplier',
-            }
+            };
             const collectionName = values.lotteryType === 'Powerball' ? 'powerballResults' : 'megaMillionsResults';
             await addDoc(collection(db, collectionName), docData);
 

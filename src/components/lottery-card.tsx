@@ -40,9 +40,8 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
   });
   
   const formatJackpot = (amount: number) => {
-    if (!amount || amount === 0) return `${amount}M`;
-    // Format to show decimals only if they are not .00
-    return amount.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 1});
+    if (!amount) return '0';
+    return `${amount.toLocaleString()}M`;
   }
 
   return (
@@ -51,8 +50,8 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className='text-left'>
                 <h2 className="text-2xl font-bold text-primary">Jackpot Estimado</h2>
-                <p className="text-5xl font-extrabold text-accent-foreground tracking-tight">${formatJackpot(jackpotAnnuity)}M</p>
-                <p className="text-muted-foreground font-medium">Valor en Efectivo: ${formatJackpot(jackpotCash)}M</p>
+                <p className="text-5xl font-extrabold text-accent-foreground tracking-tight">${formatJackpot(jackpotAnnuity)}</p>
+                <p className="text-muted-foreground font-medium">Valor en Efectivo: ${formatJackpot(jackpotCash)}</p>
             </div>
         </div>
       </CardHeader>
