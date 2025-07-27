@@ -38,9 +38,8 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
   
   const formatJackpot = (amount: number) => {
     if (!amount || amount === 0) return '0';
-    const millions = amount / 1_000_000;
     // Format to show decimals only if they are not .00
-    return millions % 1 === 0 ? millions.toFixed(0) : millions.toLocaleString(undefined, {minimumFractionDigits: 1, maximumFractionDigits: 1});
+    return amount.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 1});
   }
 
   return (
