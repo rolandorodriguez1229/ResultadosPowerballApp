@@ -129,9 +129,20 @@ export function AddResultForm() {
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Power Play</FormLabel>
-                                <FormControl>
-                                    <Input type="number" placeholder="e.g., 2" {...field} value={field.value || ''} />
-                                </FormControl>
+                                <Select onValueChange={field.onChange} defaultValue={field.value?.toString()}>
+                                     <FormControl>
+                                        <SelectTrigger>
+                                            <SelectValue placeholder="Selecciona un multiplicador" />
+                                        </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                        <SelectItem value="2">2x</SelectItem>
+                                        <SelectItem value="3">3x</SelectItem>
+                                        <SelectItem value="4">4x</SelectItem>
+                                        <SelectItem value="5">5x</SelectItem>
+                                        <SelectItem value="10">10x (Solo si el Jackpot es menor a $150M)</SelectItem>
+                                    </SelectContent>
+                                </Select>
                                 <FormMessage />
                             </FormItem>
                         )}
@@ -142,11 +153,21 @@ export function AddResultForm() {
                         control={form.control}
                         name="multiplierValue"
                         render={({ field }) => (
-                            <FormItem>
+                           <FormItem>
                                 <FormLabel>Megaplier</FormLabel>
-                                <FormControl>
-                                    <Input type="number" placeholder="e.g., 2" {...field} value={field.value || ''} />
-                                </FormControl>
+                                <Select onValueChange={field.onChange} defaultValue={field.value?.toString()}>
+                                     <FormControl>
+                                        <SelectTrigger>
+                                            <SelectValue placeholder="Selecciona un multiplicador" />
+                                        </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                        <SelectItem value="2">2x</SelectItem>
+                                        <SelectItem value="3">3x</SelectItem>
+                                        <SelectItem value="4">4x</SelectItem>
+                                        <SelectItem value="5">5x</SelectItem>
+                                    </SelectContent>
+                                </Select>
                                 <FormMessage />
                             </FormItem>
                         )}
