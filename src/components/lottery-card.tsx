@@ -10,6 +10,8 @@ import { SocialShare } from '@/components/social-share';
 import { HistoricalResultsDialog } from '@/components/historical-results-dialog';
 import type { LotteryResult } from '@/lib/types';
 import { Calendar, Sparkles, Star, Ticket, History } from 'lucide-react';
+import { PrizeTable } from './prize-table';
+import { Separator } from './ui/separator';
 
 interface LotteryCardProps {
   lotteryData: LotteryResult;
@@ -27,6 +29,7 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
     multiplierName, 
     multiplierValue,
     lotteryType,
+    payouts,
   } = lotteryData;
 
   const formattedDate = new Date(date + 'T00:00:00').toLocaleDateString('es-ES', {
@@ -37,7 +40,7 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
   });
   
   const formatJackpot = (amount: number) => {
-    if (!amount || amount === 0) return '0';
+    if (!amount || amount === 0) return `${amount}M`;
     // Format to show decimals only if they are not .00
     return amount.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 1});
   }
@@ -66,6 +69,12 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
              <NumberBall number={`${multiplierValue}x`} type="multiplier" label={multiplierName} />
           )}
         </div>
+        {payouts && payouts.length > 0 && (
+          <>
+            <Separator className="my-6" />
+            <PrizeTable payouts={payouts} lotteryType={lotteryType} />
+          </>
+        )}
       </CardContent>
        <CardFooter className="flex flex-col sm:flex-row flex-wrap justify-center gap-2 p-4 bg-muted/30 rounded-b-lg">
           <AiNumberGenerator lotteryType={lotteryType} />

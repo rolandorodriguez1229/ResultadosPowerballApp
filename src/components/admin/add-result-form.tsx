@@ -12,6 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { addDoc, collection } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import type { LotteryResult } from '@/lib/types';
+import { Trash2 } from 'lucide-react';
 
 
 const formSchema = z.object({
@@ -26,8 +27,8 @@ const formSchema = z.object({
   multiplierName: z.enum(['Power Play', 'Megaplier']).optional(),
   multiplierValue: z.coerce.number().optional(),
   payouts: z.array(z.object({
-      match: z.string(),
-      prize: z.string(),
+      match: z.string().min(1, "El acierto no puede estar vacío"),
+      prize: z.string().min(1, "El premio no puede estar vacío"),
   })).optional(),
 });
 
@@ -173,6 +174,46 @@ export function AddResultForm() {
                         )}
                     />
                 )}
+
+                 <div>
+                    <FormLabel>Tabla de Premios</FormLabel>
+                    <div className="space-y-4">
+                        {fields.map((field, index) => (
+                            <div key={field.id} className="flex gap-2 items-center">
+                                <FormField
+                                    control={form.control}
+                                    name={`payouts.${index}.match`}
+                                    render={({ field }) => (
+                                        <FormItem className="flex-1">
+                                            <FormControl><Input {...field} placeholder="Acierto (ej. 5 + PB)" /></FormControl>
+                                             <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name={`payouts.${index}.prize`}
+                                    render={({ field }) => (
+                                       <FormItem className="flex-1">
+                                            <FormControl><Input {...field} placeholder="Premio (ej. Jackpot)" /></FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                                <Button type="button" variant="destructive" size="icon" onClick={() => remove(index)}>
+                                    <Trash2 className="h-4 w-4" />
+                                </Button>
+                            </div>
+                        ))}
+                         <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => append({ match: '', prize: '' })}
+                        >
+                            Añadir Fila de Premio
+                        </Button>
+                    </div>
+                </div>
                 
                 <Button type="submit">Guardar Resultado</Button>
             </form>
