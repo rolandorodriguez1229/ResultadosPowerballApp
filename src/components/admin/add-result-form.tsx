@@ -44,8 +44,8 @@ export function AddResultForm() {
             jackpotAnnuity: 0,
             jackpotCash: 0,
             winningNumbers: {
-                numbers: [],
-                specialBall: 0,
+                numbers: [undefined, undefined, undefined, undefined, undefined],
+                specialBall: undefined,
             },
             nextDrawingDate: '',
             nextJackpotAnnuity: 0,
@@ -107,21 +107,21 @@ export function AddResultForm() {
                     )}
                 />
                 <FormField control={form.control} name="date" render={({ field }) => (<FormItem><FormLabel>Fecha del Sorteo</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                <FormField control={form.control} name="jackpotAnnuity" render={({ field }) => (<FormItem><FormLabel>Jackpot (Anualidad)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                <FormField control={form.control} name="jackpotCash" render={({ field }) => (<FormItem><FormLabel>Jackpot (Efectivo)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                <FormField control={form.control} name="jackpotAnnuity" render={({ field }) => (<FormItem><FormLabel>Jackpot (Anualidad)</FormLabel><FormControl><Input type="number" {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
+                <FormField control={form.control} name="jackpotCash" render={({ field }) => (<FormItem><FormLabel>Jackpot (Efectivo)</FormLabel><FormControl><Input type="number" {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
 
                 <div className="space-y-2">
                     <FormLabel>Números Ganadores</FormLabel>
                     <div className="flex gap-2">
                         {Array.from({ length: 5 }).map((_, index) => (
-                             <FormField key={index} control={form.control} name={`winningNumbers.numbers.${index}`} render={({ field }) => (<FormItem><FormControl><Input type="number" placeholder="#" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                             <FormField key={index} control={form.control} name={`winningNumbers.numbers.${index}`} render={({ field }) => (<FormItem><FormControl><Input type="number" placeholder="#" {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
                         ))}
-                        <FormField control={form.control} name="winningNumbers.specialBall" render={({ field }) => (<FormItem><FormControl><Input type="number" placeholder="PB" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="winningNumbers.specialBall" render={({ field }) => (<FormItem><FormControl><Input type="number" placeholder="PB" {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
                     </div>
                 </div>
 
                 <FormField control={form.control} name="nextDrawingDate" render={({ field }) => (<FormItem><FormLabel>Próximo Sorteo</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                <FormField control={form.control} name="nextJackpotAnnuity" render={({ field }) => (<FormItem><FormLabel>Próximo Jackpot (Anualidad)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                <FormField control={form.control} name="nextJackpotAnnuity" render={({ field }) => (<FormItem><FormLabel>Próximo Jackpot (Anualidad)</FormLabel><FormControl><Input type="number" {...field} value={field.value || ''} /></FormControl><FormMessage /></FormItem>)} />
                 
                 <Button type="submit">Guardar Resultado</Button>
             </form>
