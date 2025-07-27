@@ -35,6 +35,11 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
     month: 'long',
     day: 'numeric',
   });
+  
+  const formatJackpot = (amount: number) => {
+    if (!amount) return '0';
+    return (amount / 1_000_000).toLocaleString();
+  }
 
   return (
     <Card className="w-full shadow-lg border-2">
@@ -42,8 +47,8 @@ export function LotteryCard({ lotteryData, historicalData, logoUrl, 'data-ai-hin
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className='text-left'>
                 <h2 className="text-2xl font-bold text-primary">Jackpot Estimado</h2>
-                <p className="text-5xl font-extrabold text-accent-foreground tracking-tight">${(jackpotAnnuity / 1000000).toLocaleString()}M</p>
-                <p className="text-muted-foreground font-medium">Valor en Efectivo: ${(jackpotCash / 1000000).toLocaleString()}M</p>
+                <p className="text-5xl font-extrabold text-accent-foreground tracking-tight">${formatJackpot(jackpotAnnuity)}M</p>
+                <p className="text-muted-foreground font-medium">Valor en Efectivo: ${formatJackpot(jackpotCash)}M</p>
             </div>
         </div>
       </CardHeader>
